@@ -1,8 +1,8 @@
 # Tasks
 
-## 1. Opus on hard nights, then a cancel tool
-Run Opus on `frontdesk_hard` seeds 0:10 once the API cap allows. Then add a cancel_inspection tool and rerun Haiku on the same seeds.
-Gate: the Opus score lands in README.md and FINDINGS.md, and the rerun shows whether Haiku's late self-corrections turn into full scores.
+## 1. Separate the models with more nights, not harder ones
+Run each model on seeds 0:50 of frontdesk_hard, so a 0.004 gap can be told apart from noise. Also score replies for made-up facts, such as a checkout time the agent never had.
+Gate: a ranking with intervals that don't overlap, or a clear statement that the models tie.
 
 ## 2. Hotel data
 Run stackwatch on hotel work orders with room numbers.

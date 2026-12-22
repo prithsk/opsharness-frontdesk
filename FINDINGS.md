@@ -3,6 +3,9 @@
 Newest first.
 
 ## 2026-12-22, hard nights
+- Opus, 10 hard nights: 1.000, with 0 invalid calls. Final ranking: Opus 1.000, Sonnet 0.998, Haiku 0.996. The gap is too small to rank them with 10 nights.
+- Cancel tool (frontdesk_hard_undo, the same nights plus cancel_inspection), Haiku: 0.996. Haiku made no riser mistake this time, so it never called the tool, and the test of the tool is still open. Seed 7 missed because Haiku got approval for a credit and never posted it. Seed 8 missed because Haiku answered a Spanish message in English. In the earlier run, the same seeds missed for other reasons.
+- Haiku again told the seed 8 guest checkout was 11:00 AM and then took it back. That's 2 runs out of 2 on the same night.
 - New world frontdesk_hard with seven traps: vague wording, negation, mixed language, a moved guest, water from above, a double complaint and the 14-day edge. Oracle 1.0 and noop 0.0 on 100 seeds, and the shared contract passes.
 - Live models, 10 hard nights each: Haiku 0.996, Sonnet 0.998, with 0 invalid calls after the v0.2.1 fix. Opus didn't run because the account hit its API spend cap.
 - Every miss (Haiku seeds 1 and 8, Sonnet seed 5) is the same mistake: an inspection for the stack of a water-from-above pair. The other six traps produced no misses.
