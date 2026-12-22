@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 2026-12-22, hard nights
+- New world frontdesk_hard with seven traps: vague wording, negation, mixed language, a moved guest, water from above, a double complaint and the 14-day edge. Oracle 1.0 and noop 0.0 on 100 seeds, and the shared contract passes.
+- Keyword agent: 0.451 on hard nights against 0.606 on standard nights. Work orders right 43% of the time, riser inspections 0%, 4.62 wrong actions per night.
+
 ## 2026-12-22, first live model runs
 - Runs runs/20261222-154412 and runs/20261222-155325, 10 seeds each, kept local.
 - Two harness bugs surfaced on the first live call. The 5.5 models reject the temperature setting the adapter sent, and the adapter cut replies off at 2,048 tokens without reading stop_reason. Both are fixed in opsharness.

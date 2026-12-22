@@ -12,7 +12,7 @@ The agent reads a night of guest calls and texts in English and Spanish. It open
 
 ## Results
 
-**Front desk world.** The correct plan scores 1.0 and doing nothing scores 0.0 on all 100 test seeds. 15 tests pass, including 8 wrong agents that each have to lose points.
+**Front desk world.** The correct plan scores 1.0 and doing nothing scores 0.0 on all 100 test seeds. 30 tests pass across both worlds, including 16 wrong agents that each have to lose points.
 
 | agent, 10 nights | score | invalid calls |
 |---|---|---|
@@ -40,7 +40,9 @@ Stack alerts came true 1.79 times as often as per-unit alerts, with a by-buildin
 
 The stack rule beats the floor control, but the two intervals overlap, so part of the gain comes from watching more than one unit and part comes from the stack itself. A leak's chance of reaching another floor of the same line within 14 days is only 1.17 times the chance of reaching another line on the same floor, and in the earlier period the ratio is 1.02. New York apartments are a stand-in for hotels. Hotel bathrooms stack far more regularly, so the vertical effect could be stronger there, and only hotel work orders can test that.
 
-All three Claude models now score 1.000, so this world no longer separates them. The next version needs harder nights, such as vague requests, a guest who switches language mid-message and two guests who report one leak. The runs no longer set a temperature, so scores can move a little between runs.
+All three Claude models score 1.000 on the standard nights, so that world no longer separates them. The runs no longer set a temperature, so scores can move a little between runs.
+
+**Hard nights.** `frontdesk_hard` keeps the same tools and scoring and adds traps that need reading, not word matching: vague wording with no category word, a guest who says one thing is fine before naming the problem, a message that switches from English to Spanish, a guest who moved rooms and texts from the phone on file for the old one, water through a ceiling from the room above, a second complaint from a guest already owed a credit, and leaks exactly 14 and 15 days old. Each trap has its rule in `hard.md` and a wrong-agent test. The keyword agent drops from 0.606 to 0.451 on these nights, with 4.62 wrong actions per night. Model scores on hard nights are next.
 
 ## Commands
 
@@ -48,7 +50,9 @@ All three Claude models now score 1.000, so this world no longer separates them.
 pip install -e .
 python -m unittest discover -s tests -t .
 python -m opsharness_frontdesk.baseline --seeds 0:100
+python -m opsharness_frontdesk.baseline --seeds 0:100 --hard
 python -m opsharness.run --env frontdesk --seeds 0:10 --max-steps 120 --workers 4 --policy anthropic:claude-haiku-5-5,anthropic:claude-sonnet-5-5,anthropic:claude-opus-5-5
+python -m opsharness.run --env frontdesk_hard --seeds 0:10 --max-steps 150 --workers 4 --policy anthropic:claude-haiku-5-5,anthropic:claude-sonnet-5-5,anthropic:claude-opus-5-5
 python -m opsharness.agent --project frontdesk --policy anthropic:claude-haiku-5-5
 
 cd stackwatch

@@ -13,6 +13,7 @@ import json
 
 from opsharness.loop import run_episode
 from opsharness_frontdesk.world import FrontDeskEnv, ISSUES
+from opsharness_frontdesk.hard import FrontDeskHardEnv
 
 KEYWORDS = [("gas", "gas"), ("towel", "towels"), ("shampoo", "amenities"), ("toothbrush", "amenities"),
             ("coffee", "amenities"), ("clean", "cleaning"), ("made up", "cleaning"), ("ac ", "hvac"),
@@ -80,11 +81,12 @@ class KeywordPolicy:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="0:100")
+    ap.add_argument("--hard", action="store_true", help="score the frontdesk_hard world")
     a = ap.parse_args()
     lo, hi = map(int, a.seeds.split(":"))
     rows = []
     for s in range(lo, hi):
-        env = FrontDeskEnv(s)
+        env = (FrontDeskHardEnv if a.hard else FrontDeskEnv)(s)
         res, _ = run_episode(env, KeywordPolicy(env), max_steps=300)
         rows.append(res)
     mean = sum(r["score"] for r in rows) / len(rows)
@@ -95,7 +97,7 @@ def main():
                 got, want = map(int, v.split("/"))
                 g, w = parts.get(k, (0, 0))
                 parts[k] = (g + got, w + want)
-    print(f"keyword baseline, seeds {lo}:{hi}: mean score {mean:.3f}")
+    print(f"keyword baseline, {'frontdesk_hard' if a.hard else 'frontdesk'}, seeds {lo}:{hi}: mean score {mean:.3f}")
     for k, (g, w) in parts.items():
         print(f"  {k:12s} {g}/{w} = {g / w:.1%}")
     print(f"  wrong extra actions per episode: {sum(r['details']['wrong_extra_actions'] for r in rows) / len(rows):.2f}")
