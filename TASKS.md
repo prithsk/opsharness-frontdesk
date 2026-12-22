@@ -1,8 +1,8 @@
 # Tasks
 
-## 1. Models on hard nights
-`python -m opsharness.run --env frontdesk_hard --seeds 0:10 --max-steps 150 --workers 4 --policy anthropic:claude-haiku-5-5,anthropic:claude-sonnet-5-5,anthropic:claude-opus-5-5`
-Gate: the scores land in README.md and FINDINGS.md. If all three still score 1.0, add harder traps.
+## 1. Opus on hard nights, then a cancel tool
+Run Opus on `frontdesk_hard` seeds 0:10 once the API cap allows. Then add a cancel_inspection tool and rerun Haiku on the same seeds.
+Gate: the Opus score lands in README.md and FINDINGS.md, and the rerun shows whether Haiku's late self-corrections turn into full scores.
 
 ## 2. Hotel data
 Run stackwatch on hotel work orders with room numbers.

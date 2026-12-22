@@ -4,6 +4,10 @@ Newest first.
 
 ## 2026-12-22, hard nights
 - New world frontdesk_hard with seven traps: vague wording, negation, mixed language, a moved guest, water from above, a double complaint and the 14-day edge. Oracle 1.0 and noop 0.0 on 100 seeds, and the shared contract passes.
+- Live models, 10 hard nights each: Haiku 0.996, Sonnet 0.998, with 0 invalid calls after the v0.2.1 fix. Opus didn't run because the account hit its API spend cap.
+- Every miss (Haiku seeds 1 and 8, Sonnet seed 5) is the same mistake: an inspection for the stack of a water-from-above pair. The other six traps produced no misses.
+- Haiku noticed the wrong inspection afterwards in both runs and asked a manager to cancel it. The world has no cancel tool, so the mistake stuck.
+- Gap in scoring: Haiku seed 8 first told a guest checkout was 11:00 AM, a fact it never had, then corrected the reply itself. Replies are scored on language only, so a made-up fact would not lose points.
 - Keyword agent: 0.451 on hard nights against 0.606 on standard nights. Work orders right 43% of the time, riser inspections 0%, 4.62 wrong actions per night.
 
 ## 2026-12-22, first live model runs
