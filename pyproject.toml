@@ -9,7 +9,7 @@ description = "An open hotel front desk agent world: guest messages in, work ord
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
-dependencies = ["opsharness @ git+https://github.com/prithsk/opsharness@v0.2.0"]
+dependencies = ["opsharness @ git+https://github.com/prithsk/opsharness@v0.2.1"]
 
 [project.entry-points."opsharness.worlds"]
 frontdesk = "opsharness_frontdesk.world:FrontDeskEnv"
