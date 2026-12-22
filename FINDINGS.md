@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-22, first live model runs
+- Runs runs/20261222-154412 and runs/20261222-155325, 10 seeds each, kept local.
+- Two harness bugs surfaced on the first live call. The 5.5 models reject the temperature setting the adapter sent, and the adapter cut replies off at 2,048 tokens without reading stop_reason. Both are fixed in opsharness.
+- Haiku 5.5 went from 0.916 with 36 invalid calls to 1.000 with 0 after the fix. Every lost point before the fix traced to a cut-off reply or two model slips: a safety escalation for a leak and an inspection on a stack with one leaking floor.
+- Sonnet 5.5 and Opus 5.5 scored 1.000 on all 10 nights. The world no longer separates the three models, so the next step is harder nights.
+
 ## 2026-12-22, stackwatch on public leak data
 - Data: 191,919 NYC HPD water-leak complaints, Jan 2023 to Dec 22 2026. 75% have an apartment that reads as a floor and a line. Results in stackwatch/results_heldout.txt and results_checks.txt.
 - Rules fixed in advance: 14-day window, 2 leaks for the per-unit rule, 2 floors for the stack rule, 2 lines for the floor control.

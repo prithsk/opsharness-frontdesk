@@ -12,7 +12,17 @@ The agent reads a night of guest calls and texts in English and Spanish. It open
 
 ## Results
 
-**Front desk world, 100 seeds.** The correct plan scores 1.0 and doing nothing scores 0.0 on every seed. A keyword agent with no model scores 0.606. It handles 70% of work orders, 87% of escalations and 0% of riser inspections, and it takes 1.43 wrong actions per night. 15 tests pass, including 8 wrong agents that each have to lose points.
+**Front desk world.** The correct plan scores 1.0 and doing nothing scores 0.0 on all 100 test seeds. 15 tests pass, including 8 wrong agents that each have to lose points.
+
+| agent, 10 nights | score | invalid calls |
+|---|---|---|
+| keyword rules, no model, 100 nights | 0.606 | 0 |
+| Claude Haiku 5.5, before the harness fix | 0.916 | 36 |
+| Claude Haiku 5.5, after the harness fix | 1.000 | 0 |
+| Claude Sonnet 5.5 | 1.000 | 10 |
+| Claude Opus 5.5 | 1.000 | 5 |
+
+The first live runs found two bugs in the harness, not in the models. The Anthropic adapter sent a temperature setting that the 5.5 models reject, and it cut every reply off at 2,048 tokens without checking whether the reply was finished. Haiku writes many calls and long Spanish replies in one turn, so its last call often arrived half written, and twice a cut-off sentence ended the night early. With a larger cap and one retry on a cut-off reply, Haiku went from 0.916 to 1.000 and its invalid calls went from 36 to 0. The model did not change.
 
 **stackwatch, held out from July 2025.** The rules were fixed before the data arrived: a 14-day window and 2 floors.
 
@@ -30,7 +40,7 @@ Stack alerts came true 1.79 times as often as per-unit alerts, with a by-buildin
 
 The stack rule beats the floor control, but the two intervals overlap, so part of the gain comes from watching more than one unit and part comes from the stack itself. A leak's chance of reaching another floor of the same line within 14 days is only 1.17 times the chance of reaching another line on the same floor, and in the earlier period the ratio is 1.02. New York apartments are a stand-in for hotels. Hotel bathrooms stack far more regularly, so the vertical effect could be stronger there, and only hotel work orders can test that.
 
-No real model has run against the front desk world yet. The keyword agent is the only score so far.
+All three Claude models now score 1.000, so this world no longer separates them. The next version needs harder nights, such as vague requests, a guest who switches language mid-message and two guests who report one leak. The runs no longer set a temperature, so scores can move a little between runs.
 
 ## Commands
 
@@ -38,8 +48,8 @@ No real model has run against the front desk world yet. The keyword agent is the
 pip install -e .
 python -m unittest discover -s tests -t .
 python -m opsharness_frontdesk.baseline --seeds 0:100
-python -m opsharness.run --env frontdesk --seeds 0:10 --policy anthropic:claude-haiku-4-5-20251001
-python -m opsharness.agent --project frontdesk --policy anthropic:claude-haiku-4-5-20251001
+python -m opsharness.run --env frontdesk --seeds 0:10 --max-steps 120 --workers 4 --policy anthropic:claude-haiku-5-5,anthropic:claude-sonnet-5-5,anthropic:claude-opus-5-5
+python -m opsharness.agent --project frontdesk --policy anthropic:claude-haiku-5-5
 
 cd stackwatch
 bash fetch.sh

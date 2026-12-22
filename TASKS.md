@@ -1,8 +1,8 @@
 # Tasks
 
-## 1. First live model run
-`python -m opsharness.run --env frontdesk --seeds 0:10 --policy anthropic:claude-haiku-4-5-20251001`
-Gate: no policy_error stops, and the score lands in FINDINGS.md next to the keyword agent's 0.606.
+## 1. Harder nights
+Add vague requests, a guest who switches language mid-message, two guests who report one leak and a request that names the wrong room.
+Gate: the oracle still scores 1.0, each new case has a wrong-agent test, and the three Claude models no longer all score 1.0.
 
 ## 2. Hotel data
 Run stackwatch on hotel work orders with room numbers.
