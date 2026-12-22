@@ -1,0 +1,22 @@
+Held-out period, 2025-07-01 onward (by-building bootstrap)
+  stack spread    8.30%  95% CI 6.50% to 10.12%
+  per-unit spread 4.65%  95% CI 4.03% to 5.32%
+  floor control   6.27%  95% CI 5.07% to 7.53%
+  stack / per-unit 1.79x  95% CI 1.40 to 2.23
+  lift same-line vs same-floor 1.17x  95% CI 1.06 to 1.30
+Earlier period, 2023-01 to 2025-06 (replication)
+  stack spread    9.54%  95% CI 7.83% to 11.27%
+  per-unit spread 4.04%  95% CI 3.47% to 4.62%
+  floor control   5.65%  95% CI 4.70% to 6.69%
+  stack / per-unit 2.36x  95% CI 1.95 to 2.85
+  lift same-line vs same-floor 1.02x  95% CI 0.94 to 1.11
+
+Exploratory, held-out: next same-line leak on another floor, by floor offset (later minus first):
+  -4: 293
+  -3: 133
+  -2: 195
+  -1: 475
+  +1: 669
+  +2: 322
+  +3: 195
+  +4: 371

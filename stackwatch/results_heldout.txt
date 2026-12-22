@@ -1,0 +1,17 @@
+buildings 26438, unit-days 129010, rows skipped 48445
+
+Lift, window 14 days, 39492 leaks:
+  same line, other floor : 1622 (4.11%)
+  same floor, other line : 1384 (3.50%)
+  ratio                  : 1.17x
+
+Outbreaks (3+ floors of one line within 30 days): 143
+  rule                         flags  early  recall  lead  spreads
+  per-unit, 2 leaks             3958     36   25.2%    46     4.6%
+  per-unit, 3 leaks              718     11    7.7%    55     4.5%
+  stack, 2 floors               1277    100   69.9%     6     8.3%
+  control: floor, 2 lines       2059     32   22.4%     7     6.3%
+
+spreads = share of flags followed within 30 days by a leak on a floor of that line with no leak yet.
+The stack rule flags at 2 floors, so its recall on 3-floor outbreaks is high by construction;
+compare rules on spreads and on flags per outbreak caught.
