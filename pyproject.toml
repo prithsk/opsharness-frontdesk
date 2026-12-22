@@ -14,6 +14,7 @@ dependencies = ["opsharness @ git+https://github.com/prithsk/opsharness@v0.2.1"]
 [project.entry-points."opsharness.worlds"]
 frontdesk = "opsharness_frontdesk.world:FrontDeskEnv"
 frontdesk_hard = "opsharness_frontdesk.hard:FrontDeskHardEnv"
+frontdesk_hard_undo = "opsharness_frontdesk.undo:FrontDeskHardUndoEnv"
 
 [tool.setuptools]
 packages = ["opsharness_frontdesk"]
