@@ -1,8 +1,8 @@
 # opsharness-frontdesk
 
-[![Demo of a hotel leak warning, from one guest message to a check of the shared pipe](docs/demo.webp)](https://cdn.jsdelivr.net/gh/prithsk/opsharness-frontdesk@2c9cd16a88/docs/demo.mp4)
+[![Demo of a hotel leak warning, from one guest message to a check of the shared pipe](docs/demo.webp)](https://cdn.jsdelivr.net/gh/prithsk/opsharness-frontdesk@6396bfaecf/docs/demo.mp4)
 
-[Watch the demo with sound](https://cdn.jsdelivr.net/gh/prithsk/opsharness-frontdesk@2c9cd16a88/docs/demo.mp4). Music by Sascha Ende from [ende.app](https://ende.app/en), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I trimmed it for length.
+[Watch the demo with sound](https://cdn.jsdelivr.net/gh/prithsk/opsharness-frontdesk@6396bfaecf/docs/demo.mp4). Sascha Ende made the music and it comes from [ende.app](https://ende.app/en) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I trimmed it for length.
 
 An open hotel front desk agent and a leak early-warning study, built on the [opsharness](https://github.com/prithsk/opsharness) agent harness.
 
