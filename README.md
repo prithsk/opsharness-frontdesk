@@ -1,5 +1,9 @@
 # opsharness-frontdesk
 
+[![Demo of a hotel leak warning, from one guest message to a check of the shared pipe](docs/demo.gif)](docs/demo.mp4)
+
+[Watch the demo with sound](docs/demo.mp4). Music by Sascha Ende from [ende.app](https://ende.app/en), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I trimmed it for length.
+
 An open hotel front desk agent and a leak early-warning study, built on the [opsharness](https://github.com/prithsk/opsharness) agent harness.
 
 The agent reads a night of guest calls and texts in English and Spanish. It opens the right work order for each request, merges repeats into orders that are already open, pages the manager on duty for gas and injuries, credits a guest who has waited a day for the same fix, replies in the guest's language and orders a riser inspection when leaks line up in one vertical stack of rooms. It is inspired by how hotel operations agents such as Lance (YC W26) describe their products in public. It is not their code and has no connection to them.
